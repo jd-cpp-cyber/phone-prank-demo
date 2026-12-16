@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cyber Ghost | Security Simulation</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    background: #050807;
+    color: #00ff66;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    background: #0b100d;
+    border: 1px solid #00ff66;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #00ff6633;
+}
+
+h1 {
+    text-align: center;
+    color: #00ff66;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+}
+
+.status {
+    text-align: center;
+    color: #ff4444;
+    border: 1px solid #ff4444;
+    padding: 10px;
+    margin: 20px 0;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    background: #050807;
+    color: white;
+    border: 1px solid #00ff66;
+    border-radius: 5px;
+    font-family: monospace;
+}
+
+textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 5px;
+    background: #00ff66;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00cc55;
+}
+
+.secondary {
+    background: #18231c;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+}
+
+#result {
+    margin-top: 18px;
+    text-align: center;
+    color: #00ff66;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 11px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>CYBER GHOST</h1>
+
+    <p class="subtitle">
+        SECURITY SIMULATION DASHBOARD
+    </p>
+
+    <div class="status">
+        ⚠ DEMO MODE ACTIVE
+    </div>
+
+    <label for="phone">
+        Recipient mobile number
+    </label>
+
+    <input
+        type="tel"
+        id="phone"
+        placeholder="91XXXXXXXXXX"
+    >
+
+    <label for="message">
+        Message preview
+    </label>
+
+    <textarea id="message" readonly>⚠️ SECURITY SIMULATION
+
+Your device has been flagged for unusual activity.
+
+A simulated security scan is ready.
+
+Open the security report:
+YOUR_WEBSITE_LINK_HERE</textarea>
+
+    <button onclick="previewMessage()">
+        PREVIEW MESSAGE
+    </button>
+
+    <button onclick="sendWhatsApp()">
+        SHARE PRANK LINK ON WHATSAPP
+    </button>
+
+    <button class="secondary" onclick="resetForm()">
+        RESET
+    </button>
+
+    <div id="result"></div>
+
+    <div class="footer">
+        CYBER GHOST PROJECT | EDUCATIONAL DEMO
+    </div>
+
+</div>
+
+<script>
+
+const websiteLink = "YOUR_WEBSITE_LINK_HERE";
+
+function getPhone() {
+    const phone = document.getElementById("phone").value;
+    return phone.replace(/\D/g, "");
+}
+
+function previewMessage() {
+    const phone = getPhone();
+    const result = document.getElementById("result");
+
+    if (!/^[0-9]{10,15}$/.test(phone)) {
+        result.innerText = "Enter a valid mobile number.";
+        return;
+    }
+
+    result.innerText =
+        "Message preview ready. No message sent.";
+}
+
+function sendWhatsApp() {
+    const phone = getPhone();
+    const result = document.getElementById("result");
+
+    if (!/^[0-9]{10,15}$/.test(phone)) {
+        result.innerText = "Enter a valid mobile number.";
+        return;
+    }
+
+    if (websiteLink === "YOUR_WEBSITE_LINK_HERE") {
+        result.innerText =
+            "Publish your website and add its link first.";
+        return;
+    }
+
+    const message =
+        "⚠️ CYBER SECURITY SIMULATION\n\n" +
+        "A fictional security scan is ready to view.\n\n" +
+        "Open the demo:\n" + websiteLink +
+        "\n\nThis is a harmless simulation.";
+
+    const whatsappURL =
+        "https://wa.me/" + phone +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+    result.innerText =
+        "WhatsApp opened. Review and send the message yourself.";
+}
+
+function resetForm() {
+    document.getElementById("phone").value = "";
+    document.getElementById("result").innerText = "";
+}
+
+</script>
+
+</body>
+</html>
