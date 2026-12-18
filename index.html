@@ -3,230 +3,158 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Cyber Ghost | Security Simulation</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SECUREWATCH // SOC</title>
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#030806;color:#00ff91;
+ font-family:Consolas,monospace;
 }
-
-body {
-    margin: 0;
-    padding: 20px;
-    min-height: 100vh;
-    background: #050807;
-    color: #00ff66;
-    font-family: monospace;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(
+ transparent 0px,transparent 3px,
+ rgba(0,255,100,.025) 4px);
 }
-
-.container {
-    width: 100%;
-    max-width: 440px;
-    background: #0b100d;
-    border: 1px solid #00ff66;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 0 20px #00ff6633;
+header{
+ padding:18px 5%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #145334;
+ background:#07130d;gap:12px;flex-wrap:wrap;
 }
-
-h1 {
-    text-align: center;
-    color: #00ff66;
-    letter-spacing: 3px;
+.logo{font-size:20px;font-weight:bold;letter-spacing:3px}
+.live{font-size:11px;color:#ff5151}
+main{max-width:1000px;margin:30px auto;padding:15px}
+.panel{
+ background:#07110b;border:1px solid #145334;
+ padding:22px;margin-bottom:20px;
+ box-shadow:0 0 20px #00ff8810;
 }
-
-.subtitle {
-    text-align: center;
-    color: #888;
-    font-size: 12px;
+.small{font-size:11px;color:#80a991;letter-spacing:1px}
+h1{font-size:clamp(25px,5vw,43px);color:#ff4949;margin:15px 0}
+h2{font-size:16px;color:#00ff91}
+button{
+ width:100%;padding:17px;background:#00ff91;color:#001b0d;
+ border:0;font-family:inherit;font-weight:bold;
+ letter-spacing:1px;cursor:pointer;margin-top:18px;
 }
-
-.status {
-    text-align: center;
-    color: #ff4444;
-    border: 1px solid #ff4444;
-    padding: 10px;
-    margin: 20px 0;
+button:disabled{opacity:.5;cursor:default}
+button:hover:not(:disabled){box-shadow:0 0 18px #00ff91}
+.bar{height:9px;background:#172a1e;margin-top:15px}
+#progress{height:100%;width:0;background:#00ff91;transition:width .3s}
+#percent{font-size:12px;color:#9bffbf}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.metric{background:#0b1b11;border:1px solid #19462c;padding:15px}
+.metric span{display:block;font-size:11px;color:#80a991}
+.metric strong{display:block;margin-top:10px;color:#eab75a}
+#terminal{
+ height:210px;overflow:auto;background:#020503;
+ padding:14px;font-size:12px;line-height:1.8;color:#00ff91;
 }
-
-label {
-    display: block;
-    margin: 18px 0 8px;
-}
-
-input, textarea {
-    width: 100%;
-    padding: 13px;
-    background: #050807;
-    color: white;
-    border: 1px solid #00ff66;
-    border-radius: 5px;
-    font-family: monospace;
-}
-
-textarea {
-    height: 150px;
-    resize: vertical;
-}
-
-button {
-    width: 100%;
-    padding: 14px;
-    margin-top: 15px;
-    border: none;
-    border-radius: 5px;
-    background: #00ff66;
-    color: black;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #00cc55;
-}
-
-.secondary {
-    background: #18231c;
-    color: #00ff66;
-    border: 1px solid #00ff66;
-}
-
-#result {
-    margin-top: 18px;
-    text-align: center;
-    color: #00ff66;
-    overflow-wrap: anywhere;
-}
-
-.footer {
-    text-align: center;
-    margin-top: 25px;
-    font-size: 11px;
-    color: #777;
-}
+.red{color:#ff5555}
+.yellow{color:#eab75a}
+#report{display:none}
+footer{text-align:center;color:#60816c;font-size:10px;padding:20px}
 </style>
 </head>
-
 <body>
 
-<div class="container">
+<header>
+ <div class="logo">SECUREWATCH //</div>
+ <div class="live">● SOC SIMULATION ACTIVE</div>
+</header>
 
-    <h1>CYBER GHOST</h1>
+<main>
+ <section class="panel">
+  <div class="small">SECURITY OPERATIONS CENTER / SYSTEM MONITOR</div>
+  <h1>SECURITY SCANNER</h1>
+  <p class="small">Initialize a browser-based security awareness simulation.</p>
+  <div class="grid">
+   <div class="metric"><span>SCAN ENGINE</span><strong>READY</strong></div>
+   <div class="metric"><span>MONITORING</span><strong>SIMULATED</strong></div>
+   <div class="metric"><span>DEVICE ACCESS</span><strong>NONE</strong></div>
+  </div>
+  <button id="start" onclick="startScan()">INITIALIZE SECURITY SCAN</button>
+  <div class="bar"><div id="progress"></div></div>
+  <p id="percent">SCAN STATUS: WAITING</p>
+ </section>
 
-    <p class="subtitle">
-        SECURITY SIMULATION DASHBOARD
-    </p>
+ <section class="panel">
+  <h2>▸ TERMINAL OUTPUT</h2>
+  <div id="terminal">
+   SECUREWATCH SECURITY ENGINE v2.0<br>
+   Initializing dashboard...<br>
+   Awaiting user authorization...
+  </div>
+ </section>
 
-    <div class="status">
-        ⚠ DEMO MODE ACTIVE
-    </div>
+ <section class="panel" id="report">
+  <div class="small">INCIDENT REPORT / SW-DEMO-001</div>
+  <h1>THREAT DETECTED</h1>
+  <h2 class="red">SIMULATED THREAT LEVEL: HIGH</h2>
+  <div class="grid">
+   <div class="metric"><span>SCAN STATUS</span><strong>COMPLETED</strong></div>
+   <div class="metric"><span>THREAT INDICATORS</span><strong>SIMULATED</strong></div>
+   <div class="metric"><span>DEVICE INTEGRITY</span><strong>NOT VERIFIED</strong></div>
+  </div>
+  <p class="yellow">This is a cybersecurity awareness simulation.
+  No actual device compromise was verified and no private data was accessed.</p>
+ </section>
+</main>
 
-    <label for="phone">
-        Recipient mobile number
-    </label>
-
-    <input
-        type="tel"
-        id="phone"
-        placeholder="91XXXXXXXXXX"
-    >
-
-    <label for="message">
-        Message preview
-    </label>
-
-    <textarea id="message" readonly>⚠️ SECURITY SIMULATION
-
-Your device has been flagged for unusual activity.
-
-A simulated security scan is ready.
-
-Open the security report:
-https://jd-cpp-cyber.github.io/phone-prank-demo/</textarea>
-
-    <button onclick="previewMessage()">
-        PREVIEW MESSAGE
-    </button>
-
-    <button onclick="sendWhatsApp()">
-        SHARE PRANK LINK ON WHATSAPP
-    </button>
-
-    <button class="secondary" onclick="resetForm()">
-        RESET
-    </button>
-
-    <div id="result"></div>
-
-    <div class="footer">
-        CYBER GHOST PROJECT | EDUCATIONAL DEMO
-    </div>
-
-</div>
+<footer>SECUREWATCH // CYBERSECURITY AWARENESS SIMULATION</footer>
 
 <script>
+const terminal=document.getElementById("terminal");
+const lines=[
+ "Initializing security engine...",
+ "Loading demonstration modules...",
+ "Checking browser environment...",
+ "Generating simulated network indicators...",
+ "Analyzing demonstration security events...",
+ "[!] Simulated threat indicator generated.",
+ "Preparing incident assessment...",
+ "Generating security report..."
+];
 
-const websiteLink = "https://jd-cpp-cyber.github.io/phone-prank-demo/";
-
-function getPhone() {
-    const phone = document.getElementById("phone").value;
-    return phone.replace(/\D/g, "");
+function addLog(message,cls=""){
+ const line=document.createElement("div");
+ line.textContent="[SYS] "+message;
+ if(cls)line.className=cls;
+ terminal.appendChild(line);
+ terminal.scrollTop=terminal.scrollHeight;
 }
 
-function previewMessage() {
-    const phone = getPhone();
-    const result = document.getElementById("result");
+function startScan(){
+ const button=document.getElementById("start");
+ const progress=document.getElementById("progress");
+ const percent=document.getElementById("percent");
+ const report=document.getElementById("report");
 
-    if (!/^[0-9]{10,15}$/.test(phone)) {
-        result.innerText = "Enter a valid mobile number.";
-        return;
-    }
+ button.disabled=true;
+ button.textContent="SCANNING...";
+ report.style.display="none";
+ terminal.textContent="";
+ let step=0;
 
-    result.innerText =
-        "Message preview ready. No message sent.";
+ addLog("User initiated security simulation.");
+
+ const timer=setInterval(()=>{
+  const value=(step+1)*100/lines.length;
+  progress.style.width=value+"%";
+  percent.textContent="SIMULATION PROGRESS: "+Math.round(value)+"%";
+  addLog(lines[step],lines[step].startsWith("[!]")?"red":"");
+
+  step++;
+  if(step===lines.length){
+   clearInterval(timer);
+   report.style.display="block";
+   addLog("Simulation completed. No device data accessed.","yellow");
+   button.textContent="SCAN COMPLETED";
+   report.scrollIntoView({behavior:"smooth"});
+  }
+ },1100);
 }
-
-function sendWhatsApp() {
-    const phone = getPhone();
-    const result = document.getElementById("result");
-
-    if (!/^[0-9]{10,15}$/.test(phone)) {
-        result.innerText = "Enter a valid mobile number.";
-        return;
-    }
-
-    if (websiteLink === "YOUR_WEBSITE_LINK_HERE") {
-        result.innerText =
-            "Publish your website and add its link first.";
-        return;
-    }
-
-    const message =
-        "⚠️ CYBER SECURITY SIMULATION\n\n" +
-        "A fictional security scan is ready to view.\n\n" +
-        "Open the demo:\n" + websiteLink +
-        "\n\nThis is a harmless simulation.";
-
-    const whatsappURL =
-        "https://wa.me/" + phone +
-        "?text=" + encodeURIComponent(message);
-
-    window.open(whatsappURL, "_blank");
-    result.innerText =
-        "WhatsApp opened. Review and send the message yourself.";
-}
-
-function resetForm() {
-    document.getElementById("phone").value = "";
-    document.getElementById("result").innerText = "";
-}
-
 </script>
-
 </body>
 </html>
