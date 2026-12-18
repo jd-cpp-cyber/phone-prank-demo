@@ -3,158 +3,176 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SECUREWATCH // SOC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBERTRACE | Security Incident</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#030806;color:#00ff91;
+ margin:0;background:#050505;color:#eee;
  font-family:Consolas,monospace;
+ min-height:100vh;padding:20px;
+ display:flex;align-items:center;justify-content:center;
 }
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background:repeating-linear-gradient(
- transparent 0px,transparent 3px,
- rgba(0,255,100,.025) 4px);
+.container{width:100%;max-width:850px}
+.header{
+ display:flex;justify-content:space-between;
+ border-bottom:1px solid #333;padding:15px 0;
+ color:#ff3333;letter-spacing:3px;font-size:13px;
 }
-header{
- padding:18px 5%;display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #145334;
- background:#07130d;gap:12px;flex-wrap:wrap;
+.status{color:#ff4444}
+.alert{
+ text-align:center;padding:55px 15px 35px;
+ border-bottom:1px solid #292929;
 }
-.logo{font-size:20px;font-weight:bold;letter-spacing:3px}
-.live{font-size:11px;color:#ff5151}
-main{max-width:1000px;margin:30px auto;padding:15px}
+.warning{
+ color:#ff3333;font-size:12px;
+ letter-spacing:5px;animation:blink 1.3s infinite;
+}
+h1{
+ color:#ff2525;font-size:clamp(35px,8vw,65px);
+ margin:20px 0;text-shadow:0 0 25px #ff000055;
+}
+.subtitle{color:#aaa;letter-spacing:2px}
 .panel{
- background:#07110b;border:1px solid #145334;
- padding:22px;margin-bottom:20px;
- box-shadow:0 0 20px #00ff8810;
+ margin-top:25px;background:#0b0b0b;
+ border:1px solid #333;padding:22px;
 }
-.small{font-size:11px;color:#80a991;letter-spacing:1px}
-h1{font-size:clamp(25px,5vw,43px);color:#ff4949;margin:15px 0}
-h2{font-size:16px;color:#00ff91}
+.panel-title{color:#ff4444;font-size:13px;letter-spacing:2px}
+#logs{
+ margin-top:15px;min-height:180px;
+ color:#b5c7ba;line-height:1.9;
+ white-space:pre-wrap;font-size:13px;
+}
+.track{height:12px;background:#252525;margin-top:20px}
+#bar{
+ height:100%;width:0;background:#ff2929;
+ box-shadow:0 0 12px #ff2929;
+ transition:width .15s;
+}
+#percent{color:#ff4444;font-size:13px}
 button{
- width:100%;padding:17px;background:#00ff91;color:#001b0d;
- border:0;font-family:inherit;font-weight:bold;
- letter-spacing:1px;cursor:pointer;margin-top:18px;
+ display:block;width:100%;padding:17px;
+ margin-top:20px;background:#b90000;
+ color:white;border:1px solid #ff5555;
+ font-family:inherit;font-weight:bold;
+ letter-spacing:2px;cursor:pointer;
 }
+button:hover{background:#ed1717}
 button:disabled{opacity:.5;cursor:default}
-button:hover:not(:disabled){box-shadow:0 0 18px #00ff91}
-.bar{height:9px;background:#172a1e;margin-top:15px}
-#progress{height:100%;width:0;background:#00ff91;transition:width .3s}
-#percent{font-size:12px;color:#9bffbf}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.metric{background:#0b1b11;border:1px solid #19462c;padding:15px}
-.metric span{display:block;font-size:11px;color:#80a991}
-.metric strong{display:block;margin-top:10px;color:#eab75a}
-#terminal{
- height:210px;overflow:auto;background:#020503;
- padding:14px;font-size:12px;line-height:1.8;color:#00ff91;
+#result{
+ display:none;margin-top:25px;
+ border:1px solid #ff3030;padding:25px;
+ text-align:center;background:#160606;
 }
-.red{color:#ff5555}
-.yellow{color:#eab75a}
-#report{display:none}
-footer{text-align:center;color:#60816c;font-size:10px;padding:20px}
+#result h2{color:#ff3030;font-size:28px}
+#result p{color:#bbb;line-height:1.7}
+.disclosure{
+ color:#888;font-size:11px;text-align:center;
+ line-height:1.6;margin-top:22px;
+}
+@keyframes blink{
+ 50%{opacity:.3}
+}
 </style>
 </head>
+
 <body>
+<div class="container">
 
-<header>
- <div class="logo">SECUREWATCH //</div>
- <div class="live">● SOC SIMULATION ACTIVE</div>
-</header>
+<div class="header">
+ <span>CYBERTRACE //</span>
+ <span class="status">● SECURITY ALERT</span>
+</div>
 
-<main>
- <section class="panel">
-  <div class="small">SECURITY OPERATIONS CENTER / SYSTEM MONITOR</div>
-  <h1>SECURITY SCANNER</h1>
-  <p class="small">Initialize a browser-based security awareness simulation.</p>
-  <div class="grid">
-   <div class="metric"><span>SCAN ENGINE</span><strong>READY</strong></div>
-   <div class="metric"><span>MONITORING</span><strong>SIMULATED</strong></div>
-   <div class="metric"><span>DEVICE ACCESS</span><strong>NONE</strong></div>
-  </div>
-  <button id="start" onclick="startScan()">INITIALIZE SECURITY SCAN</button>
-  <div class="bar"><div id="progress"></div></div>
-  <p id="percent">SCAN STATUS: WAITING</p>
- </section>
+<section class="alert">
+ <div class="warning">⚠ CRITICAL SECURITY NOTICE ⚠</div>
+ <h1>YOUR DEVICE IS HACKED</h1>
+ <div class="subtitle">SECURITY INCIDENT SIMULATION</div>
+</section>
 
- <section class="panel">
-  <h2>▸ TERMINAL OUTPUT</h2>
-  <div id="terminal">
-   SECUREWATCH SECURITY ENGINE v2.0<br>
-   Initializing dashboard...<br>
-   Awaiting user authorization...
-  </div>
- </section>
+<section class="panel">
+ <div class="panel-title">INCIDENT ANALYSIS TERMINAL</div>
 
- <section class="panel" id="report">
-  <div class="small">INCIDENT REPORT / SW-DEMO-001</div>
-  <h1>THREAT DETECTED</h1>
-  <h2 class="red">SIMULATED THREAT LEVEL: HIGH</h2>
-  <div class="grid">
-   <div class="metric"><span>SCAN STATUS</span><strong>COMPLETED</strong></div>
-   <div class="metric"><span>THREAT INDICATORS</span><strong>SIMULATED</strong></div>
-   <div class="metric"><span>DEVICE INTEGRITY</span><strong>NOT VERIFIED</strong></div>
-  </div>
-  <p class="yellow">This is a cybersecurity awareness simulation.
-  No actual device compromise was verified and no private data was accessed.</p>
- </section>
-</main>
+ <div id="logs">[SYSTEM] Security simulation ready.
+[STATUS] Awaiting user authorization.
+[ENGINE] Demonstration mode active.</div>
 
-<footer>SECUREWATCH // CYBERSECURITY AWARENESS SIMULATION</footer>
+ <div class="track">
+  <div id="bar"></div>
+ </div>
+
+ <p id="percent">0% COMPLETE</p>
+
+ <button id="start" onclick="startScan()">
+ INITIALIZE SECURITY ANALYSIS
+ </button>
+</section>
+
+<section id="result">
+ <h2>⚠ THREAT INDICATORS GENERATED</h2>
+ <h3 style="color:#ff5555">SIMULATED RISK LEVEL: HIGH</h3>
+ <p>Demonstration incident analysis completed.</p>
+ <p>Device integrity: NOT VERIFIED</p>
+</section>
+
+<div class="disclosure">
+ CYBERSECURITY AWARENESS DEMONSTRATION ONLY.
+ No actual device compromise was verified.
+ No private information was accessed or collected.
+</div>
+
+</div>
 
 <script>
-const terminal=document.getElementById("terminal");
-const lines=[
- "Initializing security engine...",
- "Loading demonstration modules...",
- "Checking browser environment...",
- "Generating simulated network indicators...",
- "Analyzing demonstration security events...",
- "[!] Simulated threat indicator generated.",
- "Preparing incident assessment...",
- "Generating security report..."
-];
-
-function addLog(message,cls=""){
- const line=document.createElement("div");
- line.textContent="[SYS] "+message;
- if(cls)line.className=cls;
- terminal.appendChild(line);
- terminal.scrollTop=terminal.scrollHeight;
-}
-
 function startScan(){
+
  const button=document.getElementById("start");
- const progress=document.getElementById("progress");
+ const logs=document.getElementById("logs");
+ const bar=document.getElementById("bar");
  const percent=document.getElementById("percent");
- const report=document.getElementById("report");
+ const result=document.getElementById("result");
 
  button.disabled=true;
- button.textContent="SCANNING...";
- report.style.display="none";
- terminal.textContent="";
- let step=0;
+ button.textContent="ANALYSIS IN PROGRESS...";
+ logs.textContent="";
+ result.style.display="none";
 
- addLog("User initiated security simulation.");
+ const events=[
+ "[+] Initializing security engine...",
+ "[+] Loading demonstration modules...",
+ "[+] Checking browser environment...",
+ "[+] Generating simulated network indicators...",
+ "[!] Suspicious activity indicator generated...",
+ "[+] Analyzing simulated security events...",
+ "[+] Preparing incident assessment...",
+ "[+] Generating security report..."
+ ];
 
- const timer=setInterval(()=>{
-  const value=(step+1)*100/lines.length;
-  progress.style.width=value+"%";
-  percent.textContent="SIMULATION PROGRESS: "+Math.round(value)+"%";
-  addLog(lines[step],lines[step].startsWith("[!]")?"red":"");
+ let progress=0;
+ let index=0;
 
-  step++;
-  if(step===lines.length){
-   clearInterval(timer);
-   report.style.display="block";
-   addLog("Simulation completed. No device data accessed.","yellow");
-   button.textContent="SCAN COMPLETED";
-   report.scrollIntoView({behavior:"smooth"});
+ const timer=setInterval(function(){
+
+  progress+=1;
+  bar.style.width=progress+"%";
+  percent.textContent=progress+"% COMPLETE";
+
+  if(progress%12===0 && index<events.length){
+   logs.textContent+=events[index]+"\n";
+   index++;
   }
- },1100);
+
+  if(progress>=100){
+   clearInterval(timer);
+   logs.textContent+="\n[COMPLETE] Demonstration analysis finished.";
+   button.textContent="ANALYSIS COMPLETED";
+   result.style.display="block";
+  }
+
+ },100);
 }
 </script>
+
 </body>
 </html>
